@@ -1,0 +1,23 @@
+<!--
+ * module.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <module name="DS_FreightShipping" > <!-- Module configuration --> <!-- Configuration section -->
+        <sequence>
+            <module name="Kensium_Core"/> <!-- Module configuration -->
+            <module name="Magento_Customer"/> <!-- Module configuration -->
+            <module name="Magento_Store"/> <!-- Module configuration -->
+            <module name="Magento_Sales"/> <!-- Module configuration -->
+            <module name="Magento_Quote"/> <!-- Module configuration -->
+            <module name="Magento_SalesRule"/> <!-- Module configuration -->
+            <module name="Magento_Checkout"/> <!-- Module configuration -->
+            <module name="WeltPixel_QuickCart"/> <!-- Module configuration -->
+        </sequence>
+    </module>
+</config>

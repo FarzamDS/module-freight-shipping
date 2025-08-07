@@ -1,0 +1,81 @@
+<!--
+ * content.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<div class="block-title">
+    <strong>
+        <span class="text"></span>
+        <span class="qty empty"
+              data-bind="css: { empty: !!getCartParam('summary_count') == false },
+                         attr: { title: $t('Items in Cart') }">
+        </span>
+    </strong>
+</div>
+<div class="block-content block-content-quickcart">
+    <div class="quickcart-top">
+        <span class="text"></span>
+        <button type="button"
+            id="btn-minicart-close"
+            class="action close"
+            data-action="close"
+            data-bind="
+                attr: {
+                    title: $t('Close')
+                },
+                click: closeMinicart()
+            ">
+            <span translate="'Close'"></span>
+        </button>
+    </div>
+    <strong class="subtitle"></strong>
+    <div data-action="scroll" class="minicart-items-wrapper quickcart-items-wrapper">
+        <ol id="mini-cart" class="minicart-items quickcart-items" data-bind="foreach: { data: getCartParam('items'), as: 'item' }">
+        </ol>
+    </div>
+        <strong class="subtitle empty" data-bind="visible: closeSidebar()">
+        </strong>
+            <p class="minicart empty text"></p>
+            <div class="actions action-viewcart">
+                <div class="secondary">
+                    <a class="action viewcart" data-bind="attr: {href: shoppingCartUrl}">
+                        <span></span>
+                    </a>
+                </div>
+            </div>
+        <div class="quickcart-bottom-container">
+            <div class="items-total">
+                <span class="count"></span>
+            </div>
+                <div class="actions action-viewcart bottom-aligned">
+                    <div class="secondary">
+                        <a class="action viewcart" data-bind="attr: {href: shoppingCartUrl}">
+                            <span></span>
+                        </a>
+                            <div class="quickcart-nopaymentmessage">
+                                <span class="text">
+                                    <p class="minicart empty text" text="getCartParam('nopaymentmessage')">
+                                    </p>
+                                </span>
+                            </div>
+                    </div>
+                </div>
+                <div class="actions action-checkout">
+                    <div class="primary">
+                        <button
+                                id="top-cart-btn-checkout"
+                                type="button"
+                                class="action primary checkout"
+                                data-bind="attr: {title: $t('Go to Checkout')}"
+                        >
+                        </button>
+                        <div class="extra-actions" data-bind="html: getCartParam('extra_actions')"></div>
+                    </div>
+                </div>
+            <div id="minicart-widgets" class="minicart-widgets">
+            </div>
+        </div>
+</div>

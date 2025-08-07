@@ -1,0 +1,22 @@
+<!--
+ * shipping_message.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block
+    $storeSwitcher = $this->helper('Kensium\ToogleStore\Helper\Config'); 
+?>
+<?php // Start PHP code block if($storeSwitcher->isPhase2Enable() == 1) : ?>
+    <?php // Start PHP code block if (!$block->getProductTruckShippingFlag() || !$block->getCustomerShippingFlag()): ?>
+        <div class="messages">
+            <div class="message notice">
+                <div><?= // Output PHP variable $block->escapeHtml($block->getShippingMessage()) ?></div>
+            </div>
+        </div>
+    <?php // Start PHP code block endif;?>
+<?php // Start PHP code block endif;?>

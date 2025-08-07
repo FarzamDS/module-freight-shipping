@@ -1,0 +1,22 @@
+<!--
+ * catalog_product_view.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="product.info.main">
+            <block class="DS\FreightShipping\Block\DisplayAdditionalInfo"
+                   ifconfig="carriers/truck_shipping/active"
+                   name="product.info.shipping_message"
+                   template="DS_FreightShipping::product/view/shipping_message.phtml"
+                   after="product.info.price">
+            </block>
+        </referenceContainer>
+    </body>
+</page>

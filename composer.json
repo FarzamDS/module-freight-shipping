@@ -1,0 +1,28 @@
+{
+    "name": "ds/freightshipping",
+    "description": "DS (Magento 2.4.7) Freight Shipping",
+    "type": "magento2-module",
+    "version": "2025.1.0",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0",
+        "magento/framework": "103.0.*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "DS\\FreightShipping\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Farzam",
+            "email": "farzammoeen1993@gmail.com"
+        }
+    ]
+}

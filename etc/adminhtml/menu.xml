@@ -1,0 +1,18 @@
+<!--
+ * menu.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <menu> <!-- Configuration section -->
+    	        <add id="DS_FreightShipping::truck_shipping" title="Shop Truck Shipping"
+             module="DS_FreightShipping" sortOrder="2"
+             parent="Kensium_Core::custom"
+             action="admin/system_config/edit/section/carriers"
+             resource="DS_FreightShipping::truck_shipping"/>
+    </menu>
+</config>

@@ -1,0 +1,20 @@
+<!--
+ * events.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd"> <!-- Configuration section -->
+    <event name="catalog_controller_product_init_after">
+        <observer name="kensium_truckshipping_register_current_product"
+                  instance="DS\FreightShipping\Observer\RegisterCurrentProduct" disabled="false" />
+    </event>
+    <event name="checkout_cart_product_add_after">
+        <observer name="kensium_truckshipping_checkout_cart_product_add_after"
+                  instance="DS\FreightShipping\Observer\CheckoutCartProductAddAfterObserver" disabled="true" />
+    </event>
+</config>

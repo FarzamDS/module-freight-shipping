@@ -1,0 +1,24 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <default> <!-- Configuration section -->
+        <carriers>
+            <truck_shipping>
+                <active>1</active>
+                        <title><![CDATA[Shop Truck]]></title>
+        <name><![CDATA[Shop Truck Shipping]]></name>
+                <truck_shipping_message><![CDATA[The product cannot be delivered by Truck Shipping]]></truck_shipping_message>
+                <sallowspecific>0</sallowspecific>
+                <sort_order>15</sort_order>
+                <model>DS\FreightShipping\Model\Carrier\TruckShipping</model>
+            </truck_shipping>
+        </carriers>
+    </default>
+</config>

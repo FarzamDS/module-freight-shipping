@@ -1,0 +1,134 @@
+<!--
+ * default.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$_item = $block->getItem();
+$product = $_item->getProduct();
+$isVisibleProduct = $product->isVisibleInSiteVisibility();
+$helper = $this->helper(Magento\Msrp\Helper\Data::class);
+$canApplyMsrp = $helper->isShowBeforeOrderConfirm($product) && $helper->isMinimalPriceLessMsrp($product);
+?>
+<tbody class="cart item">
+<tr class="item-info">
+    <td data-th="<?= // Output PHP variable $block->escapeHtml(__('Item')) ?>" class="col item">
+        <?php // Start PHP code block if ($block->hasProductUrl()) : ?>
+        <a href="<?= // Output PHP variable $block->escapeUrl($block->getProductUrl()) ?>"
+           title="<?= // Output PHP variable $block->escapeHtml($block->getProductName()) ?>"
+           tabindex="-1"
+           class="product-item-photo">
+            <?php // Start PHP code block else : ?>
+            <span class="product-item-photo">
+            <?php // Start PHP code block endif; ?>
+            <?= // Output PHP variable $block->getImage($block->getProductForThumbnail(), 'cart_page_product_thumbnail')->toHtml() ?>
+            <?php // Start PHP code block if ($block->hasProductUrl()) : ?>
+        </a>
+    <?php // Start PHP code block else : ?>
+        </span>
+    <?php // Start PHP code block endif; ?>
+        <div class="product-item-details">
+            <strong class="product-item-name">
+                <?php // Start PHP code block if ($block->hasProductUrl()) : ?>
+                    <a href="<?= // Output PHP variable $block->escapeUrl($block->getProductUrl()) ?>"><?= // Output PHP variable $block->escapeHtml($block->getProductName()) ?></a>
+                <?php // Start PHP code block else : ?>
+                    <?= // Output PHP variable $block->escapeHtml($block->getProductName()) ?>
+                <?php // Start PHP code block endif; ?>
+            </strong>
+            <?php // Start PHP code block if ($_options = $block->getOptionList()) : ?>
+                <dl class="item-options">
+                    <?php // Start PHP code block foreach ($_options as $_option) : ?>
+                        <?php // Start PHP code block $_formatedOptionValue = $block->getFormatedOptionValue($_option) ?>
+                        <dt><?= // Output PHP variable $block->escapeHtml($_option['label']) ?></dt>
+                        <dd>
+                            <?php // Start PHP code block if (isset($_formatedOptionValue['full_view'])) : ?>
+                                <?= // Output PHP variable $block->escapeHtml($_formatedOptionValue['full_view']) ?>
+                            <?php // Start PHP code block else : ?>
+                                <?= // Output PHP variable $block->escapeHtml($_formatedOptionValue['value'], ['span']) ?>
+                            <?php // Start PHP code block endif; ?>
+                        </dd>
+                    <?php // Start PHP code block endforeach; ?>
+                </dl>
+            <?php // Start PHP code block endif; ?>
+            <?php // Start PHP code block if ($messages = $block->getMessages()) : ?>
+                <?php // Start PHP code block foreach ($messages as $message) : ?>
+                    <div class="cart item message <?= // Output PHP variable $block->escapeHtmlAttr($message['type']) ?>">
+                        <div><?= // Output PHP variable $block->escapeHtml($message['text']) ?></div>
+                    </div>
+                <?php // Start PHP code block endforeach; ?>
+            <?php // Start PHP code block endif; ?>
+            <?php // Start PHP code block $addInfoBlock = $block->getProductAdditionalInformationBlock(); ?>
+            <?php // Start PHP code block if ($addInfoBlock) : ?>
+                <?= // Output PHP variable $addInfoBlock->setItem($_item)->toHtml() ?>
+            <?php // Start PHP code block endif; ?>
+            <?php // Start PHP code block if ($block->getProductTruckShippingFlag($product)): ?>
+                <div class="messages">
+                    <div class="message notice">
+                        <div> <?= // Output PHP variable $block->getShippingMessage(); ?></div>
+                    </div>
+                </div>
+            <?php // Start PHP code block endif; ?>
+        </div>
+    </td>
+    <?php // Start PHP code block if ($canApplyMsrp) : ?>
+        <td class="col msrp" data-th="<?= // Output PHP variable $block->escapeHtml(__('Price')) ?>">
+                <span class="pricing msrp">
+                    <span class="msrp notice"><?= // Output PHP variable $block->escapeHtml(__('See price before order confirmation.')) ?></span>
+                    <?php // Start PHP code block $helpLinkId = 'cart-msrp-help-' . $_item->getId(); ?>
+                    <a href="#" class="action help map"
+                       id="<?= // Output PHP variable ($block->escapeHtmlAttr($helpLinkId)) ?>"
+                       data-mage-init='{"addToCart":{
+                                            "helpLinkId": "#<?= // Output PHP variable $block->escapeJs($block->escapeHtml($helpLinkId)) ?>",
+                                            "productName": "<?= // Output PHP variable $block->escapeJs($block->escapeHtml($product->getName())) ?>",
+                                            "showAddToCart": false
+                                            }
+                                        }'
+                    >
+                        <span><?= // Output PHP variable $block->escapeHtml(__("What's this?")) ?></span>
+                    </a>
+                </span>
+        </td>
+    <?php // Start PHP code block else : ?>
+        <td class="col price" data-th="<?= // Output PHP variable $block->escapeHtml(__('Price')) ?>">
+            <?= // Output PHP variable $block->getUnitPriceHtml($_item) ?>
+        </td>
+    <?php // Start PHP code block endif; ?>
+    <td class="col qty" data-th="<?= // Output PHP variable $block->escapeHtml(__('Qty')) ?>">
+        <div class="field qty">
+            <div class="control qty">
+                <label for="cart-<?= // Output PHP variable $block->escapeHtmlAttr($_item->getId()) ?>-qty">
+                    <span class="label"><?= // Output PHP variable $block->escapeHtml(__('Qty')) ?></span>
+                    <input id="cart-<?= // Output PHP variable $block->escapeHtmlAttr($_item->getId()) ?>-qty"
+                           name="cart[<?= // Output PHP variable $block->escapeHtmlAttr($_item->getId()) ?>][qty]"
+                           data-cart-item-id="<?= // Output PHP variable $block->escapeHtmlAttr($_item->getSku()) ?>"
+                           value="<?= // Output PHP variable $block->escapeHtmlAttr($block->getQty()) ?>"
+                           type="number"
+                           size="4"
+                           title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Qty')) ?>"
+                           class="input-text qty"
+                           data-validate="{required:true,'validate-greater-than-zero':true}"
+                           data-role="cart-item-qty"/>
+                </label>
+            </div>
+        </div>
+    </td>
+    <td class="col subtotal" data-th="<?= // Output PHP variable $block->escapeHtml(__('Subtotal')) ?>">
+        <?php // Start PHP code block if ($canApplyMsrp) : ?>
+            <span class="cart msrp subtotal">--</span>
+        <?php // Start PHP code block else : ?>
+            <?= // Output PHP variable $block->getRowTotalHtml($_item) ?>
+        <?php // Start PHP code block endif; ?>
+    </td>
+</tr>
+<tr class="item-actions">
+    <td colspan="4">
+        <div class="actions-toolbar">
+            <?= // Output PHP variable 
+            $block->getActions($_item) ?>
+        </div>
+    </td>
+</tr>
+</tbody>
